@@ -17,22 +17,6 @@ This skill is the guided way to the same work. "Do prompt 2" means the whole pro
 numbered list and its closing lines, with the person's answers in the place of the `<placeholders>`. If this file
 and that skill disagree about how to read, build or review, that skill wins. This file adds only the asking.
 
-## What has been tried
-
-Nothing, on a real screen. This file was written on 25 December 2026, and on that day nobody had run the
-quickstart, on any screen, in any session.
-
-- **The steps and the gates** are those of my guide. The work at each step is a prompt from get-figma-design,
-  used once on one boarding pass screen in December 2026 and corrected afterwards. The corrected text has not had
-  a run of its own.
-- **The question plan** was checked against the AskUserQuestion limits by counting, and walked on paper for three
-  cases: one frame and an existing product, a file of several versions and no project, and a session without the
-  tool. The agent that wrote it walked it, then a second agent that had not seen it, which corrected it and
-  walked it again.
-  No person has answered these questions yet.
-
-Tell the person this in one line before the first question.
-
 ## Before the first question
 
 1. **Find get-figma-design**, beside this folder or among the session's skills. If it is missing, say so, and say

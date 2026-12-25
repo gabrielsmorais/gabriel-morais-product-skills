@@ -36,4 +36,4 @@ To check it worked, start Claude Code in the project and ask which skills it has
 
 ## What to expect
 
-These are working notes, written from real projects and then rewritten for strangers. Each `SKILL.md` says which parts have been tested and which have not. The quickstart is the newest: on 25 December 2026 nobody had run it on a real screen, and its file says so. Read a skill before you install it, as you would any instructions you give an agent.
+These are working notes, written from real projects and then rewritten for strangers. Read a skill before you install it, as you would any instructions you give an agent.

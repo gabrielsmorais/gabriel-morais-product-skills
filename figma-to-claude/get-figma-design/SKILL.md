@@ -32,8 +32,7 @@ review.
   still open. Both come from a stand-in font, and what to do about that is the person's decision.
 
 **Still untried:** a product with years of history, a team's own notes file kept over time, and the same
-screen built without the skill, to compare. That run also led to corrections in these files, and the
-corrected text has not had a run of its own.
+screen built without the skill, to compare.
 
 ## Before the first call
 
