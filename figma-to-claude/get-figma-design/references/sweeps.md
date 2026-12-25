@@ -1,8 +1,8 @@
 # Going through a folder of old Figma files
 
 Read this when the job is "look at everything in these files": choosing screens for a case study, the
-history of a product, an inventory. The rules in [SKILL.md](../SKILL.md) are for one frame you are
-about to build. A sweep reads many pages, so the danger is different: pages lost without anyone
+history of a product, an inventory. The rules in [SKILL.md](../SKILL.md) and [pitfalls.md](../pitfalls.md) are for one
+frame you are about to build. A sweep reads many pages, so the danger is different: pages lost without anyone
 knowing, tokens spent on capture, and stories that the files do not support.
 
 I have run it on sets that went from a few files to hundreds of pages. The settings below come from

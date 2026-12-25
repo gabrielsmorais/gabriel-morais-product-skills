@@ -1,6 +1,6 @@
 # Drawing in Figma with `use_figma`
 
-This goes with [SKILL.md](../SKILL.md). Those rules stop you misreading someone else's mockup.
+This goes with [pitfalls.md](../pitfalls.md). Those rules stop you misreading someone else's mockup.
 These stop you wasting calls and rebuilds when **you** draw the boards. They come from my own work.
 The examples are made up.
 

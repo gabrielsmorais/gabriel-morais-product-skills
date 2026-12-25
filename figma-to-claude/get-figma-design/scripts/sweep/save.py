@@ -37,6 +37,9 @@ def get(d, k, u):
 
 
 def main():
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        print(__doc__)
+        return
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     d, page, fname, pairs = sys.argv[1], '', '', []

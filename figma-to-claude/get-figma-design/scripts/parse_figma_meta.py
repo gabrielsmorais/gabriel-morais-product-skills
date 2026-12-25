@@ -1,4 +1,11 @@
+"""Print the layer types and a short tree from a saved get_metadata result.
+
+  python3 parse_figma_meta.py <saved metadata file> [depth]     depth is how many levels to print (default 2)"""
 import json, re, sys
+
+if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+    print(__doc__)
+    sys.exit(0 if len(sys.argv) > 1 else 1)
 
 path = sys.argv[1]
 max_depth = int(sys.argv[2]) if len(sys.argv) > 2 else 2

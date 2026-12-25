@@ -6,7 +6,7 @@ There is one folder per blog post on [gabrielmorais.work](https://gabrielmorais.
 
 | Folder | Skills | What they are for |
 | --- | --- | --- |
-| [figma-to-claude](figma-to-claude) | [get-figma-design](figma-to-claude/get-figma-design), [golden-screens](figma-to-claude/golden-screens) | Reading a Figma frame correctly before building from it, and checking the build against approved screens |
+| [figma-to-claude](figma-to-claude) | [get-figma-design](figma-to-claude/get-figma-design), [golden-screens](figma-to-claude/golden-screens) | Reading a Figma frame correctly before you build or review it, in three layers: a short skill, a list of pitfalls, and a template for your own project's notes. `golden-screens` (frozen pictures and a score) is an optional extra check, most useful for screens that must stay pixel-stable |
 
 ## Install a skill
 

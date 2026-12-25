@@ -76,6 +76,9 @@ def problem(d, mode):
 
 
 def main():
+    if sys.argv[1:] in (["-h"], ["--help"]):
+        print(__doc__)
+        return
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     out, sel = sys.argv[1], json.load(open(sys.argv[2]))
