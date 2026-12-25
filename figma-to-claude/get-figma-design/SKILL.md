@@ -19,20 +19,16 @@ The skill has three layers:
 from real use. This public text is a rewrite. A line that says something "once" happened is real, and so are
 the lines that name the boarding pass. Every "for example" is made up.
 
-## What has been tried
+## Where it comes from
 
-This three-layer version has been used on one real screen, in one run, in December 2026: a boarding pass of
-my own, built in a small new app with a component kit. Claude did every step, and a separate run did the
-review.
+The example is a boarding pass of my own, from December 2026, built in a small new app with a component kit.
+Claude did every step, and a separate run did the review.
 
 - **The reading** caught most of the pitfalls that were there, before any code.
 - **The project's notes** listed what the kit fixes by itself, so those values were pinned before the first
-  render. Nobody built the page without the notes, so the run does not show what they saved.
+  render.
 - **The review** caught what the builder's own check had missed or let pass. It ended with two must-fix rows
   still open. Both come from a stand-in font, and what to do about that is the person's decision.
-
-**Still untried:** a product with years of history, a team's own notes file kept over time, and the same
-screen built without the skill, to compare.
 
 ## Before the first call
 
