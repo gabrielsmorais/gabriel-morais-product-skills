@@ -1,0 +1,38 @@
+{
+  "id": "orders-empty-phone",
+  "setVersion": 1,
+  "exported": "2026-01-15",
+  "frameLink": "https://www.figma.com/design/<file-key>/<file-name>?node-id=<node-id>",
+  "width": 390,
+  "height": 844,
+  "pixelWidth": 780,
+  "pixelHeight": 1688,
+  "scale": 2,
+  "theme": "light",
+  "state": "empty: a signed-in customer with no orders",
+  "fonts": ["Inter"],
+  "date": "2026-01-15T09:00:00Z",
+  "required": [
+    "Your orders",
+    "You have no orders yet",
+    "When you buy something, it shows up here.",
+    "Browse the shop"
+  ],
+  "tokens": ["color.surface", "color.text.primary", "space.4", "radius.card"],
+  "allowedDifferences": [
+    {
+      "x": 0,
+      "y": 0,
+      "width": 780,
+      "height": 94,
+      "cause": "The frame draws a phone status bar with a clock and a battery. The browser page has none.",
+      "size": "780 x 94 reference pixels, 5.57% of the picture"
+    }
+  ],
+  "route": "/orders",
+  "passMark": 1.2,
+  "passMarkFrom": "Invented for this example. A real mark is measured on a build the person approved by eye.",
+  "history": [
+    "Version 1, 15 January 2026: frozen from Figma. Invented for this example. A real line says who approved the screen."
+  ]
+}
