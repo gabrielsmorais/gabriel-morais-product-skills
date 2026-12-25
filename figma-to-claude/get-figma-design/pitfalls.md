@@ -250,12 +250,12 @@ When you review a build against a mockup:
   (pitfalls 14 and 16).
 - **Check layout claims in a real browser**, or ask the builder to show it. Anything about hugging the content,
   cutting off long text when space is tight, scrolling or staying attached to another part needs a page you
-  can open. Try a long text, a short one and several widths, and try all of them again after every correction,
-  because a fix for one width can break another. To try another text, change the data and not the open page,
-  or you skip the code that fits the text and report a fault that is not there. To find what sticks out, compare
-  the box of each text with the edges of the screen. The page's scroll width says nothing when the screen clips
-  what hangs out. A fixed size in the build is suspect when the design's padding, gaps and parts
-  add up to the same number. If you could not check something, write "not checked", never "fine".
+  can open. Try a long text, a short one, several widths and the text enlarged in the browser, and try all of them
+  again after every correction, because a fix for one width can break another. To try another text, change the
+  data and not the open page, or you skip the code that fits the text and report a fault that is not there. To
+  find what sticks out, compare the box of each text with the edges of the screen. The page's scroll width says
+  nothing when the screen clips what hangs out. A fixed size in the build is suspect when the design's padding,
+  gaps and parts add up to the same number. If you could not check something, write "not checked", never "fine".
 - **A difference a designer would notice must be fixed.** An icon that is "close enough" is not. If you think a
   difference is on purpose, ask. A difference you can measure and nobody would notice is "negligible". Write
   its size, so the person can disagree.

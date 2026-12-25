@@ -74,9 +74,10 @@ Write "none found" or "not checked" where that is true.
 ### Specifications
 - Frame: name, how you know it is the right one, size as Figma gives it, screens it holds, scale if you suspect one
 - Scaffolding: what is drawn around the design and is not part of it, such as a phone mockup
-- Font: family, styles, whether the project may ship it, and the stand-in you would use
+- Font: family, which text has which style, whether the project may ship it, and the stand-in you would use
 - Parts: what each one is meant to be, how you know, its match in the project's components, its options
 - Layout: each size and gap, and whether it is fixed, follows the content or fills its parent
+- Longer content: which texts wrap, grow or are cut, and what a floating part covers when the page scrolls
 - Tokens: name in Figma, value, the project's token or "no token". If none came back: "no variables found", then the plain values
 - Copy: the exact string, real or placeholder, and where the project keeps it
 - Icons and pictures: what the drawing shows, and the exact match or "none"
