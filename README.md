@@ -37,3 +37,7 @@ To check it worked, start Claude Code in the project and ask which skills it has
 ## What to expect
 
 These are working notes, written from real projects and then rewritten for strangers. Read a skill before you install it, as you would any instructions you give an agent.
+
+## License
+
+MIT. Use the skills, change them and share them. See [LICENSE](LICENSE).
