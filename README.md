@@ -6,7 +6,7 @@ There is one folder per blog post on [gabrielmorais.work](https://gabrielmorais.
 
 | Folder | Skills | What they are for |
 | --- | --- | --- |
-| [figma-to-claude](figma-to-claude) | [get-figma-design](figma-to-claude/get-figma-design), [golden-screens](figma-to-claude/golden-screens) | Reading a Figma frame correctly before you build or review it, in three layers: a short skill, a list of pitfalls, and a template for your own project's notes. `golden-screens` (frozen pictures and a score) is an optional extra check, most useful for screens that must stay pixel-stable |
+| [figma-to-claude](figma-to-claude) | [quickstart](figma-to-claude/quickstart), [get-figma-design](figma-to-claude/get-figma-design), [golden-screens](figma-to-claude/golden-screens) | Taking a Figma frame to code and reading it correctly before you build or review it. Start with `quickstart`: Claude leads you through the steps by asking, and you fill in no prompt. `get-figma-design` holds the rules, in three layers: a short skill, a list of pitfalls, and a template for your own project's notes. `golden-screens` (frozen pictures and a score) is an optional extra check, most useful for screens that must stay pixel-stable |
 
 ## Install a skill
 
@@ -26,8 +26,14 @@ cp -r ~/gabriel-morais-product-skills/figma-to-claude/get-figma-design ~/.claude
 
 Change `get-figma-design` to the skill you want. Without git, download the ZIP from this page and copy the folder by hand. `.claude` starts with a dot, so a file browser may hide it.
 
-To check it worked, start Claude Code in the project and ask which skills it has. Each skill has a `PROMPTS.md` with ready prompts to copy.
+The quickstart needs `get-figma-design` beside it, so copy both. Its folder is called `quickstart` and the skill is called `figma-quickstart`. Copy it under the skill's name:
+
+```bash
+cp -r ~/gabriel-morais-product-skills/figma-to-claude/quickstart .claude/skills/figma-quickstart
+```
+
+To check it worked, start Claude Code in the project and ask which skills it has. To be led through the Figma steps, say "Use the figma-quickstart skill". `get-figma-design` and `golden-screens` each have a `PROMPTS.md` with ready prompts to copy.
 
 ## What to expect
 
-These are working notes, written from real projects and then rewritten for strangers. Each `SKILL.md` says which parts have been tested and which have not. Read a skill before you install it, as you would any instructions you give an agent.
+These are working notes, written from real projects and then rewritten for strangers. Each `SKILL.md` says which parts have been tested and which have not. The quickstart is the newest: on 25 December 2026 nobody had run it on a real screen, and its file says so. Read a skill before you install it, as you would any instructions you give an agent.

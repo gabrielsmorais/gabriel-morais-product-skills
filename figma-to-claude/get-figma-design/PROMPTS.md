@@ -1,5 +1,7 @@
 Install the skill first, then copy a prompt and fill in the `<placeholders>`. A placeholder is anything in angle brackets, and each one is explained above its prompt.
 
+If you would rather be asked than fill in prompts, copy the [quickstart](../quickstart) folder beside this skill as `figma-quickstart` and say "Use the figma-quickstart skill": it leads you through the same steps with questions.
+
 To install it in Claude Code, copy the whole `get-figma-design` folder into `.claude/skills/` in your project, or into `~/.claude/skills/` for every project. Then start a new session.
 
 You need the Figma connector, signed in to an account that can open the file. For a Figma link, right-click the frame in Figma and choose "Copy link to selection". If the file holds several versions and you are not sure which frame it is, link the file and add how to recognise the right one, such as "the blue screen in the pink picture". Prompts 2 and 3 also need a browser that Claude can open.
