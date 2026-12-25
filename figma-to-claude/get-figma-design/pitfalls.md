@@ -327,13 +327,13 @@ leaving them out of a comparison.
 
 ## 14. A font you may not ship
 
-![New, from this boarding pass. Real crops, at one scale. The design, in Futura. FIRST NAME and GABRIEL in the frame. GABRIEL is marked 243 wide, and FIRST NAME ends at 172. The page, in Jost. The same two on the page. GABRIEL is marked 251.4 wide and starts further left, over the dashed line at 172 where the label should end. FIRST NAME ends at 163.59.](pictures/pitfall-14.png)
+![New, from this boarding pass. Real crops, at one scale. The design's font. FIRST NAME and GABRIEL in the frame. GABRIEL is marked 243 wide, and FIRST NAME ends at 172. A free stand-in. The same two on the page. GABRIEL is marked 251.4 wide and starts further left, over the dashed line at 172 where the label should end. FIRST NAME ends at 163.59.](pictures/pitfall-14.png)
 
 **The trap.** The design names a typeface, and the project may have no licence to ship it. Every width in the
 design is fitted to that font's letters. A stand-in moves things, even when every size you wrote is right.
 
-**In a real product.** From a boarding pass screen of my own, December 2026. It is set in Futura, which has no
-free web licence, so Jost stood in, resized to give capitals of the same height. At that height some of its
+**In a real product.** From a boarding pass screen of my own, December 2026. Its typeface has no free web
+licence, so a free one stood in, resized to give capitals of the same height. At that height some of its
 letters are wider. The name "GABRIEL" came out 251.4 wide, and the design has 243. The word is held at its right
 end, so it grew to the left and pushed the label beside it 8.4 out of place. The computed type size and line
 height of both matched the design. Those are the two rows the review marked "must fix". They are still open,
