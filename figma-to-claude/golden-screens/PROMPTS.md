@@ -1,6 +1,6 @@
 Install the skill first, then copy a prompt and fill in the `<placeholders>`.
 
-The four prompts began in the post "Figma to Claude, Built Around the Check". They were corrected twice on 24 December 2026, after they were used on real Figma frames. The last time was the trial that `SKILL.md` describes: one screen, one build with the skills and one without. It ran the freeze, build and score prompts. Each note below says what real use changed. The wording as it stands now has not been run yet. A number in angle brackets is only an example. For a Figma link, right-click the frame in Figma and choose "Copy link to selection". If Claude does not pick up the skill by itself, put "Use the golden-screens skill." before the prompt.
+The four prompts began in an earlier version of the post on going from Figma to Claude. They were corrected twice on 24 December 2026, after they were used on real Figma frames. The last time was the trial that `SKILL.md` describes: one screen, one build with the skills and one without. It ran the freeze, build and score prompts. Each note below says what real use changed. The wording as it stands now has not been run yet. A number in angle brackets is only an example. For a Figma link, right-click the frame in Figma and choose "Copy link to selection". If Claude does not pick up the skill by itself, put "Use the golden-screens skill." before the prompt.
 
 What the placeholders mean:
 
