@@ -16,7 +16,7 @@ The skill has three layers:
 
 "I" is me, Gabriel Morais. "You" is Claude. "The person" is whoever you work for now. The rules come
 from real use. This public text is a rewrite, and this three-layer version of it has not been tried on a
-real screen yet. Every example is made up.
+real screen yet. A line that says something "once" happened is real. Every "for example" is made up.
 
 ## Before the first call
 

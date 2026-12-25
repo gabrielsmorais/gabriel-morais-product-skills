@@ -20,7 +20,8 @@ stop
 **The trap.** A screenshot bakes in the shadow around a layer and the scale it was rendered at. A number
 taken from it looks precise, and it is wrong.
 
-**In a real product.** A wrong size ships, because the number came from a picture. For example: a recipe card
+**In a real product.** I once shipped a panel about 30 pixels too wide, because its size came from a picture that included the
+shadow. For example: a recipe card
 has a soft shadow. Its picture is larger than the card on every side. Build that size and no card lines up
 with the grid. Scale does the same: a cinema seat map is 2,400 wide, its picture arrives 1,024 wide, and a
 seat measures 17 in the picture. In the data it is 40.
@@ -38,9 +39,9 @@ it, and the data may not say which side of the edge it is drawn on. The export s
 **The trap.** Two components can look the same and behave differently, for the keyboard and for a screen
 reader too. You pick one from the pixels.
 
-**In a real product.** The wrong control gets studied, styled and defended before anyone reads its name. All
-of that work is thrown away, and one look at the name would have saved it. For example: a plant care app shows
-three pills in a row, Sun, Shade and Both. They look like tabs. The component is called "Single choice", so it
+**In a real product.** Choosing by looks once cost me a full feasibility study on the wrong control: a menu that
+had been drawn as a menu, taken for an autocomplete. One look at the component's name would have saved it. For example: a train ticket app shows
+three pills in a row, One way, Return and Open return. They look like tabs. The component is called "Single choice", so it
 is a set of radio buttons in a form. Tabs would switch a panel that does not exist.
 
 **Catch it.**
@@ -83,8 +84,8 @@ wraps its text. The specification is the padding. With "Rye" in it, the tag is n
 **The trap.** The icon mistakes that cost most are the ones with a plausible name. A slot keeps the name of
 whatever was there first, or a generic one.
 
-**In a real product.** The wrong icon ships, and a review can miss it too, because the name in the code looks
-right. For example: in a reading app a layer is called "bell". The drawing is a bell with a line through it,
+**In a real product.** Four icons once shipped as the filled versions of outlined ones, and survived a round of
+review, because the names in the code looked right. For example: in a reading app a layer is called "bell". The drawing is a bell with a line through it,
 which means muted.
 
 **Catch it.**
