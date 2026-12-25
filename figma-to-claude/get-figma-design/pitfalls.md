@@ -5,17 +5,20 @@ Read this before you **implement** UI from a Figma frame, and before you **revie
 Each of the first ten rules is here because the misreading it prevents shipped in real product work and
 had to be caught in review. Mockups are read, not seen. Most design bugs come from *plausible
 misreadings* of a correct fetch: the pixels looked right and the reading was wrong. Rules 11 to 13 come
-from my later design work. The examples are all made up, numbers included.
+from my later design work. Every "for example" is made up, numbers included. Rules 14 to 16 come from a
+boarding pass screen of my own, built with this skill in December 2026, and their words and numbers are real.
 
 Does the project have its own notes file? Read it too (`docs/figma-project-notes.md`, or the path its
-`CLAUDE.md` names). A codebase can defeat a value that you read correctly.
+`CLAUDE.md` or its README names). A codebase can defeat a value that you read correctly.
 
 **Contents.** 1 screenshots, 2 the component they meant, 3 placeholders, 4 icons, 5 states, 6 silence,
 7 sibling mockups, 8 copy, 9 the theme, 9a the component you reuse, 10 the review bar, 11 spacing is
-structure, 12 a frame drawn at a scale, 13 emoji and stand-in pictures, then the output habit and when to
-stop
+structure, 12 a frame drawn at a scale, 13 emoji and stand-in pictures, 14 a font you may not ship,
+15 what the fetched code leaves out, 16 computed and painted, then the output habit and when to stop
 
 ## 1. Never measure a screenshot
+
+![From product work. Illustration. What the picture holds. A panel with a soft shadow on every side. An outline takes in the shadow too, and is marked "the picture". It is plainly wider than the panel. What the data holds. The same panel. An outline follows its edge and is marked "the layer". The wider outline of the picture is dashed around it.](pictures/pitfall-01.png)
 
 **The trap.** A screenshot bakes in the shadow around a layer and the scale it was rendered at. A number
 taken from it looks precise, and it is wrong.
@@ -36,6 +39,8 @@ it, and the data may not say which side of the edge it is drawn on. The export s
 
 ## 2. Build the component they meant, not its lookalike
 
+![From product work. Illustration. Its name in the file: menu. A closed field with a small arrow at its end. When you open it, it is a list to choose from. Taken for: autocomplete. The same closed field, drawn the same. When you open it, you type in it and the list gets shorter.](pictures/pitfall-02.png)
+
 **The trap.** Two components can look the same and behave differently, for the keyboard and for a screen
 reader too. You pick one from the pixels.
 
@@ -49,13 +54,16 @@ is a set of radio buttons in a form. Tabs would switch a panel that does not exi
 - A mockup carries its intent: the layer's name, the component's description and its links to
   documentation, the variant properties (such as `Shape=Round`, `Checked=True`), and a Code Connect
   mapping when there is one. Read them first and use the shape last.
-- The read-only tools may not give you the variant property. `get_metadata` and `get_design_context` did
-  not return it in real use, and `get_context_for_code_connect` failed on the instances tried. Then match
+- The read-only tools only sometimes give you the variant property. In real use `get_metadata` and
+  `get_design_context` returned it for some instances and not for others, and `get_context_for_code_connect`
+  failed on the instances tried. Fetching the component set itself can give the names. If not, match
   the instance by eye with the versions on the main component's page, and write "variant matched by its
   look". If you cannot, write "unknown".
 - When the named component cannot do what the screen needs, say so and ask. Do not pick in silence.
 
 ## 3. Placeholder content is not a specification
+
+![From this boarding pass. Real crops of the frame and of the page. The frame, with its sample words. The four flight details of the frame: FLIGHT KL0792, GATE 12C, DEPARTURE 11:00 PM and ARRIVAL 9:00 AM. They are marked 86, 45, 107 and 101 wide, with 19 between them and 16 at each side. The page, with longer words. The same row on the built page with longer words. FLIGHT KL07921, GATE D12C and DEPARTURE 11:00 PM spread over the row, 16 from each side, and ARRIVAL 10:00 AM goes to a second row.](pictures/pitfall-03.png)
 
 **The trap.** Mockups are full of scaffolding: rows that repeat the same sample label, a generic icon slot
 wrapped around the real asset, sample counts, one sample name. It is drawn as carefully as the rest.
@@ -81,6 +89,8 @@ wraps its text. The specification is the padding. With "Rye" in it, the tag is n
 
 ## 4. Icons: match the drawing, not the name
 
+![From this boarding pass. Real outlines, from the design's files and the kit's. The design's drawing. Two icons. A walking person with one arrow to the right, the arrow ringed. A check with round ends. The kit's icon of the same name. The kit's walking person has two arrows, ringed, one each way. The kit's plain check has sharp ends. Its rounded check is the design's drawing.](pictures/pitfall-04.png)
+
 **The trap.** The icon mistakes that cost most are the ones with a plausible name. A slot keeps the name of
 whatever was there first, or a generic one.
 
@@ -94,12 +104,19 @@ which means muted.
   the icon in the code that matches.
 - **Filled and outlined are two different icons.** An outlined bookmark can mean "not saved" and the filled
   one "saved". When it must be exact, compare the **SVG path data** of the design's icon and the one you
-  chose. A reviewer should be able to compare the `d=` strings.
+  chose. Equal `d=` strings settle it. Different strings do not, because the two icons can be drawn on boxes
+  of different sizes. Scale both to one grid and compare the outlines.
+- **A script can compare a whole icon package.** On the boarding pass, 10,737 files took 9 seconds. It showed
+  that no icon there matched one of the drawings, although one had its name.
 - **A project's own SVG files are often exact copies** of one version of an icon from a public set. Compare
   their paths to find out which one before you replace them.
 - If no icon in the project matches, use the asset from the design. Do not take the nearest one.
+- **Names of text layers mislead too.** A copied layer can keep the words of the first one. Read the text, not
+  the layer's name.
 
 ## 5. States: know which one is the resting one
+
+![From this boarding pass. Real crops of the frame and of the page. Drawn in the design. Steps 2 and 3, LUGGAGE and BOARDING, not done: a basket and a walking person, each in a ring, with a dashed line between them. Made up by the build. The same two steps on the page, set to done: each has a check on a white disc in place of its icon, and the line between them is solid.](pictures/pitfall-05.png)
 
 **The trap.** A part drawn hovered, focused or selected may be the *intended default*, chosen on purpose. Or
 it may only be a picture of that state.
@@ -119,6 +136,8 @@ says "Focused". The ring is for a person who uses the keyboard. It is not a mark
 
 ## 6. A mockup's silence is not a decision
 
+![From product work. Illustration. The product today. A list with three plain rows. The new mockup. The same list with two rows. The third place is a dashed, empty row with a question mark.](pictures/pitfall-06.png)
+
 **The trap.** A mockup that shows a few items does not mean that the real surface has only those.
 
 **In a real product.** Something people use today disappears, because nobody drew it. For example: a weather
@@ -131,6 +150,8 @@ mockup's language, and the gaps are flagged, not dropped.** Never turn a mockup 
 allowed without asking.
 
 ## 7. Sibling mockups disagree, and the one pointed at last leads
+
+![From this boarding pass. Real crops, at one scale. The frame. The route in the frame: GRU solid, RTM in outline over its end. Between the U and ROTTERDAM there is 12 of blue. GRU and RTM are both at 112. The pink picture. The same route in the pink picture, brought to the frame's scale. GRU is larger, at 115.79, and only 4 of blue is left before ROTTERDAM. RTM is at 112.](pictures/pitfall-07.png)
 
 **The trap.** The same part can differ from one frame to the next, in a color, a mark or a place. Each frame
 looks finished on its own.
@@ -146,9 +167,12 @@ Which one is the ticket?
   it, and why. Design files change in the middle of a project. A name or a place on the page proves nothing
   about age.
 - Write the winning frame down in a comment beside the code (its name and the date, and its node id if the
-  repository is private), so the next dispute has a record to look at.
+  repository is private), so the next dispute has a record to look at. When ids must stay out, the name and
+  the date are enough.
 
 ## 8. Copy: trace every string to its source
+
+![From this boarding pass. The page, and the words listed in the review's table. Where they are. The built page, small, with six numbers: 1 the back arrow, 2 the row of steps, 3 the route, 4 the name, 5 the QR code, 6 the browser's tab. On the page, in no design. Six strings, by their numbers. Five are spoken by a screen reader: "Back", "Progress", "From GUARULHOS, GRU, to ROTTERDAM, RTM", "Passenger: GABRIEL MORAIS" and "Boarding pass code". The sixth is the tab's title, "Boarding pass".](pictures/pitfall-08.png)
 
 **The trap.** The words in the mockup look like the words to type. The product keeps its words somewhere
 else: in the code, in a translation file, in a content system or in a service outside the repository.
@@ -162,6 +186,8 @@ Spanish version has nothing. That is two questions. Is this new copy, and who wr
 mockup's exact copy where the project allows it, and list the missing strings so that someone adds them.
 
 ## 9. The theme eats your value, so check the rendered result
+
+![From this boarding pass. Drawn from the project's notes, not a screenshot. The theme and the kit. Two boxes joined by an arrow. The theme names a font of its own. The kit adds its letter spacing only when the font is its own default. What every text gets. One box. Letter spacing on every text: normal, measured in the browser.](pictures/pitfall-09.png)
 
 **The trap.** Writing the right value in the code is not the same as the person seeing it. A project's theme
 can hold a stronger rule than yours for any property, one that forces another value or removes yours. Check
@@ -181,8 +207,12 @@ Browsers and components have defaults of their own too:
 **Catch it.** After building, check the **computed** style or a real browser render for the few values the
 mockup cares most about. The project's notes file is where its known offenders are listed, so read it first
 and add the new ones you find. Where the theme fought you, leave a comment that names the rule you beat.
+Computed style is not enough for a stand-in font (pitfall 14) or a thin line (pitfall 16). Look at the
+painted pixels there, every time.
 
 ## 9a. The component you reuse overrides the design too
+
+![From this boarding pass. Two real renders, at one scale. The kit's row, as it comes. The kit's first two steps with nothing pinned, on white: blue circles of 24, one with a check and one with the number 2, near black labels under them and a thin grey line. The label is 14, weight 500, 16 under the icon. The line is 1 thick, #bdbdbd. The page, with each value pinned. The same two steps on the built page, on blue: white circles of 40 with the design's icons, white labels over them and a thicker white line. The label is 16, 12 above the circle. The line is 1.457 thick.](pictures/pitfall-09a.png)
 
 **The trap.** Checking the theme is not enough. A shared component carries values of its own, and they beat
 both the theme and your intent. It is silent, because you never wrote the wrong value anywhere.
@@ -207,6 +237,8 @@ component is always 6 tall and always round, whatever you ask, and says so only 
 
 ## 10. The review bar
 
+![From this boarding pass. Real crops of the page. The page, with the sample name. MORAIS, with LAST NAME right after it. A mark shows where the label starts. The page, with a very long name. VASCONCELOS-ALBUQUERQUE, on two lines at the left, and LAST NAME alone at the far right. A line marks the empty space between them. Under them, FIRST NAME and MAXIMILIANO in outline.](pictures/pitfall-10.png)
+
 When you review a build against a mockup:
 
 - **Fetch the design again yourself.** Never review against the builder's summary, because it carries the
@@ -214,15 +246,30 @@ When you review a build against a mockup:
 - **Compare part by part**, in a table of expected against actual: size, spacing, radius, color, type, copy,
   icon, states. Read the actual value from the page as drawn, not from the code. That means the browser's
   computed style and measured boxes first. When the two sides differ by about a pixel or less, check the
-  painted pixels (the exception in pitfall 1).
+  painted pixels (the exception in pitfall 1). Do it always for a stand-in font and for thin lines
+  (pitfalls 14 and 16).
 - **Check layout claims in a real browser**, or ask the builder to show it. Anything about hugging the content,
   cutting off long text when space is tight, scrolling or staying attached to another part needs a page you
-  can open. Try a long text, a short one and a narrow window, and try them again after every correction,
-  because a fix can break them. A fixed size in the build is suspect when the design's padding, gaps and parts
+  can open. Try a long text, a short one and several widths, and try all of them again after every correction,
+  because a fix for one width can break another. To try another text, change the data and not the open page,
+  or you skip the code that fits the text and report a fault that is not there. To find what sticks out, compare
+  the box of each text with the edges of the screen. The page's scroll width says nothing when the screen clips
+  what hangs out. A fixed size in the build is suspect when the design's padding, gaps and parts
   add up to the same number. If you could not check something, write "not checked", never "fine".
 - **A difference a designer would notice must be fixed.** An icon that is "close enough" is not. If you think a
   difference is on purpose, ask. A difference you can measure and nobody would notice is "negligible". Write
   its size, so the person can disagree.
+- **Write down where you drew the line.** On the boarding pass the reviewer used this for the painted edge of a
+  letter, for each edge and not for the whole width: under 4 is negligible, 4 to 7 is ask, 8 or more is must
+  fix. It is a starting rule from one screen. Put yours above the table, so the person can change it.
+- **Let a row point to its cause.** When a row differs because of something in another row, keep its mark and add
+  "follows row 5". One decision then settles them all.
+- **What nobody drew is a row too.** The build may hold a state, a focus mark or words for a screen reader that
+  somebody made up. Mark it "ask".
+- **Do not propose a number solved from the sample.** Spacing that makes one name fit is wrong for the next one
+  (pitfall 3). When there is no honest fix, the row goes to the person as a decision, and an open row is a
+  normal end to a review.
+- **The list of accepted differences starts empty.** The first review fills it, with what the person then accepts.
 
 For example:
 
@@ -235,6 +282,8 @@ For example:
 | Pay button | disabled look | not drawn | grey at half strength | ask |
 
 ## 11. "The spacing is bad" is usually about structure, not numbers
+
+![From product work. Illustration. One gap everywhere. Five blocks in a column: a heading, two fields and two buttons, with the same gap between all of them. Nothing reads as a group. Three bands. The same five blocks in three bands: the heading, the fields, the buttons. The gaps inside a band are smaller than the gaps between bands.](pictures/pitfall-11.png)
 
 **The trap.** A designer says the spacing is bad, and you start nudging values.
 
@@ -251,6 +300,8 @@ up with the header above them, and a "gap" that is really a shadow.
 
 ## 12. A frame can be drawn at a scale
 
+![From this boarding pass. Real crops, at their true relative size. The frame. The top of the frame, marked 428 wide. Its copy in the pink picture. The top of the same screen in the pink picture, marked 489.102 wide, which is 428 times 1.14276. A dashed line shows how far the frame reaches.](pictures/pitfall-12.png)
+
 **The trap.** A frame can be an enlarged copy made for a presentation, such as a phone screen drawn at three
 times its size. The layout data is then correct and still not the product's size.
 
@@ -258,9 +309,12 @@ times its size. The layout data is then correct and still not the product's size
 nothing looks odd.
 
 **Catch it.** Compare a token's value with its drawn size: a radius token of 8 drawn at 24 means three times.
-Keep Figma's numbers, write the scale you suspect, and ask. Do not divide in silence.
+Two more signs help when the file has no tokens: a copy that still carries the original frame's name, and font
+sizes with odd fractions. Keep Figma's numbers, write the scale you suspect, and ask. Do not divide in silence.
 
 ## 13. Live emoji and stand-in pictures
+
+![From this boarding pass. The picture file itself. The picture in the file. The QR code as the file holds it: white squares on the screen's blue. What is in it. Three notes: it scans, it holds a link to a page on Dribbble, and a real pass would carry the pass's data.](pictures/pitfall-13.png)
 
 **The trap.** Emoji typed as text are drawn by each machine's own font, so they will not match across machines.
 Sample photos look like final ones.
@@ -271,6 +325,68 @@ Pictures of text score better in a pixel comparison, and they are a worse build.
 **Catch it.** Say which pictures are stand-ins. Keep emoji as text and say so. Only the person may approve
 leaving them out of a comparison.
 
+## 14. A font you may not ship
+
+![New, from this boarding pass. Real crops, at one scale. The design, in Futura. FIRST NAME and GABRIEL in the frame. GABRIEL is marked 243 wide, and FIRST NAME ends at 172. The page, in Jost. The same two on the page. GABRIEL is marked 251.4 wide and starts further left, over the dashed line at 172 where the label should end. FIRST NAME ends at 163.59.](pictures/pitfall-14.png)
+
+**The trap.** The design names a typeface, and the project may have no licence to ship it. Every width in the
+design is fitted to that font's letters. A stand-in moves things, even when every size you wrote is right.
+
+**In a real product.** From a boarding pass screen of my own, December 2026. It is set in Futura, which has no
+free web licence, so Jost stood in, resized to give capitals of the same height. At that height some of its
+letters are wider. The name "GABRIEL" came out 251.4 wide, and the design has 243. The word is held at its right
+end, so it grew to the left and pushed the label beside it 8.4 out of place. The computed type size and line
+height of both matched the design. Those are the two rows the review marked "must fix". They are still open,
+because the way out is a decision and not a correction.
+
+**Catch it.**
+
+- **Ask before the build.** Write down the family, the styles and whether the project may ship them. If it may
+  not, or nobody knows, that goes first in the open questions, with the stand-in you would use. The person
+  chooses: a licence, or the stand-in and what moves with it.
+- **Fit the stand-in once, in one place**: the height of the capitals, the baseline and the thickness of the
+  strokes. Then list what will still differ.
+- **Compare painted letters, not only boxes.** The box of "RTM" matched to a tenth, while its last letter ended
+  3.5 from the edge of the screen and not 8.5.
+- **Do not space one word until it fits.** The number is right for the sample and wrong for the next name.
+
+## 15. The fetched code is not the whole design
+
+![New, from this boarding pass. The code's words, and a crop of the vector export. What the returned code said. RTM: text in #2C43FF, on #2C43FF, no stroke. GABRIEL: text with no fill, no stroke. What the vector export showed. The same two words with white outlines. RTM has a stroke of 1 inside the letters, and GABRIEL has a stroke of 1 outside them.](pictures/pitfall-15.png)
+
+**The trap.** The code that comes back from Figma looks complete. It can leave out a stroke, such as the outline
+of a text, and nothing in it says that something is missing.
+
+**In a real product.** From a boarding pass screen of my own, December 2026. Two large words are outlined in
+white. The code gave "RTM" as blue text on the same blue, and "GABRIEL" as clear text. Built from that, both
+words would be invisible. Only a vector export gave the width of each outline and the side of the edge it is on.
+The layout data had a gap as well. It listed the screen of a phone mockup as an empty layer, and the layer held a
+live copy of the whole screen. The reviewer first wrote "flat picture", and had to correct it.
+
+**Catch it.**
+
+- **Put the code beside the picture.** For each thing you can see, find the line that draws it. Whatever the code
+  does not explain is a missing fact. Text with no color, or in the color of its background, is the clearest sign.
+- **Get the fact from a vector export** of that layer, as [the fetch protocol](references/fetch-protocol.md)
+  says. The picture tells you that something is missing, never its size.
+- **An empty layer is empty only after you asked for its code.**
+
+## 16. A computed value is not a painted pixel
+
+![New, from this boarding pass. A real crop, and pixels counted in three pictures. The line between two steps. Steps 1 and 2 of the frame, with a ring around the solid line between them. Its pixels, two to a unit. A few pixels of that line, enlarged, three times. The design's export covers 3 rows of pixels, the first render covers 4, and the page now covers 3.](pictures/pitfall-16.png)
+
+**The trap.** The browser reports the thickness you wrote and paints another one. It can round a thin box to
+whole pixels, so a line thinner than two pixels can come out a whole screen pixel thicker.
+
+**In a real product.** From a boarding pass screen of my own, December 2026. The line between two steps is 1.457
+thick in the design. The browser computed 1.45 and painted 2. The design's own export paints about 1.5. At two
+screen pixels to each unit, that is one whole screen pixel more. Two corrections that looked right, moving
+the line and writing 1.5, both painted 1. What worked was a line of 1, stretched by 1.457.
+
+**Catch it.** For hairlines, look at the pixels at the device's scale: render the page at that scale, export the
+frame at the same one, and compare how many pixels each line covers. Do it again after every correction. Write
+that the answer came from pixels, and at which scale.
+
 ## Output habit
 
 When you finish reading a frame, write the reading down before any code. It turns "I looked at the mockup"
@@ -278,10 +394,10 @@ into something that can be proved wrong. The builder builds from it, the reviewe
 fetch, and the person can say "you read that wrong" while it is still cheap.
 
 It holds at least: what each component is meant to be, which values are fixed and which follow the content, the
-token names, the states shown and the ones nobody specified, the copy strings, and the open questions (conflicts,
-placeholder gaps, missing states). "Shape only" is an honest answer to "what is this part", and it becomes a
-question. If the data does not say, write "unknown". The headings are in [SKILL.md](SKILL.md), under "Output
-format".
+font and whether you may ship it, the token names, the states shown and the ones nobody specified, the copy
+strings, and the open questions (conflicts, placeholder gaps, missing states). "Shape only" is an honest answer
+to "what is this part", and it becomes a question. If the data does not say, write "unknown". The headings are
+in [SKILL.md](SKILL.md), under "Output format".
 
 ## Stop when you catch yourself
 
@@ -290,4 +406,6 @@ format".
 - "The mockup does not have it, so I removed it."
 - "The two frames differ, so I took the nicer one."
 - "I set the right value, so it is right." Check what is drawn.
+- "The type size matches, so the font is fine." Compare the painted letters.
+- "The code does not have it, so it is not in the design." Look at the picture.
 - Writing code before the reading is written down.

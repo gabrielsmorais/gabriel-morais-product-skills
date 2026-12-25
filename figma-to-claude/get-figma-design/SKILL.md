@@ -11,17 +11,35 @@ not seen: most design bugs come from a plausible misreading of a correct fetch.
 The skill has three layers:
 
 1. **This file**: fetch the design, fetch the comments, write the specification.
-2. **[pitfalls.md](pitfalls.md)**: the misreadings that shipped. Read it before you implement or review.
+2. **[pitfalls.md](pitfalls.md)**: the misreadings to look for, most of them seen in shipped work. Read it before you
+   implement or review.
 3. **The project's own notes**: what this one codebase does to a value you read correctly.
 
 "I" is me, Gabriel Morais. "You" is Claude. "The person" is whoever you work for now. The rules come
-from real use. This public text is a rewrite, and this three-layer version of it has not been tried on a
-real screen yet. A line that says something "once" happened is real. Every "for example" is made up.
+from real use. This public text is a rewrite. A line that says something "once" happened is real, and so are
+the lines that name the boarding pass. Every "for example" is made up.
+
+## What has been tried
+
+This three-layer version has been used on one real screen, in one run, in December 2026: a boarding pass of
+my own, built in a small new app with a component kit. Claude did every step, and a separate run did the
+review.
+
+- **The reading** caught most of the pitfalls that were there, before any code.
+- **The project's notes** listed what the kit fixes by itself, so those values were pinned before the first
+  render. Nobody built the page without the notes, so the run does not show what they saved.
+- **The review** caught what the builder's own check had missed or let pass. It ended with two must-fix rows
+  still open. Both come from a stand-in font, and what to do about that is the person's decision.
+
+**Still untried:** a product with years of history, a team's own notes file kept over time, and the same
+screen built without the skill, to compare. That run also led to corrections in these files, and the
+corrected text has not had a run of its own.
 
 ## Before the first call
 
 - **Load Figma's own skills first.** `figma-design-to-code` before `get_design_context`, `figma-use`
-  before `use_figma`. If they disagree with this skill about a tool, follow them.
+  before `use_figma`. If they disagree with this skill about a tool, follow them. Sending anything out is
+  the exception: `send_feedback` needs the person's yes, whatever another skill says.
 - **Open a session.** Call `create_session` with the file key before any other file tool, and pass its
   `sessionId` to every later call.
 - **Never edit the design.** Reading and reviewing change nothing in Figma: no `use_figma`, no reply to
@@ -32,14 +50,16 @@ real screen yet. A line that says something "once" happened is real. Every "for 
 
 ## Workflow
 
-Read [references/fetch-protocol.md](references/fetch-protocol.md) first. It has each call in detail, and
-three checks to make before you start: what the reading will cost in calls, which Figma account you are
-on, and whether "build it" means code or Figma.
+Read [references/fetch-protocol.md](references/fetch-protocol.md) first, also when you are here to build or
+to review. It has each call in detail, and three checks to make before you start: what the reading will cost
+in calls, which Figma account you are on, and whether "build it" means code or Figma.
 
-1. **Get a link to one frame** and take the file key and the node id from it. No frame in the link? Ask.
+1. **Get a link to one frame** and take the file key and the node id from it. No frame in the link, or several
+   versions of the screen in the file? Follow "Find the frame" in the fetch protocol.
 2. **`get_design_context`**: structure, component names and descriptions, layout, styles, asset links.
 3. **The screenshot**, to understand the design. Never for a number.
-4. **`get_metadata`**: the true sizes and positions. Open component instances one by one.
+4. **`get_metadata`**: the true sizes and positions. Open one component instance of each kind, and more where
+   they differ. Then compare the code with the picture, because the code can leave things out (pitfall 15).
 5. **`get_variable_defs`**: the names of the tokens.
 6. **`get_comments`, always, open and resolved.** Comments often hold changes the picture does not show
    yet. Resolved does not mean drawn. Flag every conflict with the drawing. The person decides which
@@ -53,13 +73,16 @@ Write "none found" or "not checked" where that is true.
 
 ```text
 ### Specifications
-- Frame: name, size as Figma gives it, screens it holds, scale if you suspect one
+- Frame: name, how you know it is the right one, size as Figma gives it, screens it holds, scale if you suspect one
+- Scaffolding: what is drawn around the design and is not part of it, such as a phone mockup
+- Font: family, styles, whether the project may ship it, and the stand-in you would use
 - Parts: what each one is meant to be, how you know, its match in the project's components, its options
 - Layout: each size and gap, and whether it is fixed, follows the content or fills its parent
-- Tokens: name in Figma, value, the project's token or "no token"
+- Tokens: name in Figma, value, the project's token or "no token". If none came back: "no variables found", then the plain values
 - Copy: the exact string, real or placeholder, and where the project keeps it
 - Icons and pictures: what the drawing shows, and the exact match or "none"
 - States and interactions: shown, which one is at rest, and the ones nobody drew
+- Motion: what moves and how, or "none found in the file"
 
 ### Design comments and amendments
 - [open or resolved] what the comment asks for, and the part it is about
@@ -77,7 +100,8 @@ answer to any question that would change it before you start.
 ## Rules
 
 - **Never take a number from a screenshot.** It bakes in shadows and scaling. Sizes come from the
-  layout data (pitfall 1).
+  layout data (pitfall 1). The rule is about sizes and places in a picture of a layout. Counting something
+  inside a picture file, or reading one color from a pixel, is allowed. Wherever a value came from pixels, say so.
 - **Placeholder content is not a spec.** Sample rows, generic icon slots, sample counts and one sample
   name tell you nothing about the real ones. Report the gap, do not invent. When a size follows the
   content, build the rule and not the sample's number (pitfall 3).
@@ -89,11 +113,14 @@ answer to any question that would change it before you start.
 1. **Read [pitfalls.md](pitfalls.md) before you write or review any code.** It ends with the review bar
    and the habits that make a reading easy to prove wrong.
 2. **Then read the project's own notes**, if they exist: `docs/figma-project-notes.md`, or the path that
-   the project's `CLAUDE.md` names. They list the theme rules, shared components and other traps that
+   the project's `CLAUDE.md` or its README names. They list the theme rules, shared components and other traps that
    silently defeat a value you read correctly.
 3. **No notes yet?** Say so, and offer to write them with prompt 4 in [PROMPTS.md](PROMPTS.md). It fills
    in [templates/project-notes.md](templates/project-notes.md) from the code. Keep the result in the
    project, not in this skill's folder, where an update would overwrite it.
+4. **Draw simple shapes in code.** A ring, a line or a row of dashes that changes with the state or the width
+   is better as a real element than as a picture, even if Figma offers a file for it. Use the design's file
+   for icons with no match and for anything you would have to redraw by hand.
 
 ## More, when the job needs it
 

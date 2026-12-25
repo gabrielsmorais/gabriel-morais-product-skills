@@ -3,24 +3,36 @@
 What this codebase does to a value that was read correctly from the design. Read it after the skill's
 `pitfalls.md`, before you implement or review UI here.
 
-How to use this template: copy it into your project as `docs/figma-project-notes.md`, or name another path
-in the project's `CLAUDE.md`. Keep it there and not in the skill's folder. Replace every example, because
-they are invented. Give each line a file and a line number. Delete a line when the code stops doing it.
-Prompt 4 in the skill's `PROMPTS.md` writes a first version from the code.
+How to use this template (leave this part and the "Write:" lines out of your file):
 
-Last checked: `<date>`, at `<commit>`
+- Copy it into your project as `docs/figma-project-notes.md`. If you keep it somewhere else, name the path in the
+  project's `CLAUDE.md` or its README, or nobody will find it. Do not keep it in the skill's folder.
+- Replace every example, because they are invented. Delete a line when the code stops doing it. Prompt 4 in the
+  skill's `PROMPTS.md` writes a first version from the code.
+- Give each line its proof: a file and a line number, or "measured" with the page and the size of the window. A line
+  inside an installed package counts, with the package's version, because its line numbers change with it.
+- Say how to beat a rule from a place in the code that already does. If there is none, write "no example found" and
+  a way you measured, marked "measured".
+- Which style wins is measured in a browser, not worked out from the code. Test one case on each page, because a
+  crowded page can change the order of the styles. Prefer a selector that is stronger than the rule, not equal to it.
+- In a new app many sections will say "nothing found", often 5, 6 and 9. That is normal.
+
+Last checked: `<date>`, at `<commit, or "no commit">`, with `<component kit and its version, or "no kit">`
+
+Proof: a file and line means read in the code. "Measured" means seen in a browser.
 
 ## 1. Theme overrides that defeat a written value
 
 Write: the property, the rule that wins, where it lives, when it holds (always, only on touch, only in a dark
-theme), and how to beat it. A helper that joins or drops style names belongs here too.
+theme), and how to beat it. A helper that joins or drops style names belongs here too. If you use a component
+kit, its rules for the whole page go here, and its rules for one component go in section 2.
 
 - Example: every photo is rounded by 10 in `theme/pictures.css:18`, and that rule beats one set on the page. For square photos, use the `flat` option.
 
 ## 2. Shared components and the values each one fixes
 
 Write: the component, each value it sets by itself, whether the caller can change it, and who else uses it.
-Start with the most used.
+Start with the most used, or in a new app with the ones the design needs. A kit's components count as shared.
 
 - Example: `ProgressBar` is always 6 tall and has round ends, `ui/ProgressBar.jsx:22`. No option changes it. Used by the lesson page and the course list.
 
