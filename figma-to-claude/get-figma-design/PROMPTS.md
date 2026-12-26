@@ -1,10 +1,36 @@
-Install the skill first, then copy a prompt and fill in the `<placeholders>`. A placeholder is anything in angle brackets, and each one is explained above its prompt.
+Copy a prompt and fill in the `<placeholders>`. A placeholder is anything in angle brackets, and each one is explained above its prompt.
+
+You need the Figma connector, signed in to an account that can open the file, and a browser that Claude can open. For a Figma link, right-click the frame in Figma and choose "Copy link to selection". If the file holds several versions and you are not sure which frame it is, link the file and add how to recognise the right one, such as "the blue screen in the pink picture".
+
+## The short way
+
+Two prompts, and no skill to install.
+
+**Build the page.** `<link>` is the link to one frame. `<what it is, and where it goes>` is a line or two, such as "the checkout screen on a phone, after the cart".
+
+```text
+Build this Figma frame inside my product: <link>. It is <what it is, and where it goes>.
+
+Reuse what the product already has. Where the product has its own value for something, keep the product's and tell me. The content will come from real data later. Open it in a browser and compare it with the frame.
+
+When you finish, tell me how to open it, what you decided for me, where the design and the product disagree, and what you did not check.
+```
+
+**Check it, in a new session.** `<address or where it is>` is the address the page opened at, or the page's place in your product. `<link>` is the same link.
+
+```text
+Check this page against its Figma frame and against how the rest of the product works, and fix what is not right: <address or where it is>, <link>. You did not build it.
+
+Try long names, missing data, a narrow phone and larger text. Look at it in a browser.
+
+When you finish, tell me what you fixed, what still differs and why, and what I have to decide.
+```
+
+## For more control
+
+These five prompts use the skill. They write down what Claude reads before any code, so that you can correct it. To install the skill in Claude Code, copy the whole `get-figma-design` folder into `.claude/skills/` in your project, or into `~/.claude/skills/` for every project. Then start a new session.
 
 If you would rather be asked than fill in prompts, copy the [quickstart](../quickstart) folder beside this skill as `figma-quickstart` and say "Use the figma-quickstart skill": it leads you through the same steps with questions.
-
-To install it in Claude Code, copy the whole `get-figma-design` folder into `.claude/skills/` in your project, or into `~/.claude/skills/` for every project. Then start a new session.
-
-You need the Figma connector, signed in to an account that can open the file. For a Figma link, right-click the frame in Figma and choose "Copy link to selection". If the file holds several versions and you are not sure which frame it is, link the file and add how to recognise the right one, such as "the blue screen in the pink picture". Prompts 2 and 3 also need a browser that Claude can open.
 
 ## 1. Read one frame and write the reading down
 
@@ -43,8 +69,8 @@ Closest screen we already ship: <closest screen>
 1. Load Figma's figma-design-to-code skill, then get-figma-design. Read its fetch protocol, its pitfalls.md and this project's notes file, if there is one.
 2. Write the reading down and show it to me before any code. If a question would change the build, stop and wait. If I cannot answer now, build with the default you wrote down.
 3. Reuse our components and tokens. Before you use one, open it and compare its own values with the design.
-4. Pin the design's values where you call the component. If a shared component is wrong for every screen, ask before you change it.
-5. Keep what the product has and the frame does not show, and tell me. Trace every string to where we keep it. Keep text and emoji as live text.
+4. The product's own value wins (a token, a shared component's size, corner or spacing), unless the design changes it on purpose. List each difference. Never reach into a shared part to force the drawing, and ask before you change one for every screen. Pin a value only against a kit's default that the product never chose.
+5. Keep what the product has and the frame does not show, and tell me. Trace every string to where we keep it, and compute a number that follows from others. Keep text and emoji as live text.
 6. Open the result in a real browser. Compare computed style and measured sizes with the reading, and painted pixels for thin lines and a stand-in font. Try longer text and other widths, all again after each fix.
 
 End with the defaults you used, everything you added that nobody drew, what differs and why, what you did not check, and new lines for the notes file.
@@ -83,8 +109,8 @@ Where the UI lives: <UI folders>
 
 1. Fill in the sections in order. Replace every example with a fact from this codebase, or write "nothing found".
 2. Give every fact its proof: a file and line, or what you measured in a browser. An installed package counts if you write its version. No proof means "Open questions".
-3. For the theme, find the rules that beat a value set on a page, also on touch screens, in a dark theme or at one width, and how to beat each. Check in a browser which style wins.
-4. For shared components, start with the most used, or in a new app with the ones the design needs. List what each one fixes, and whether the caller can change it.
+3. For the theme, find the rules that beat a value set on a page, also on touch screens, in a dark theme or at one width. Say which ones the product chose, and how to beat the ones nobody chose. Check in a browser which style wins.
+4. For shared components, start with the most used, or in a new app with the ones the design needs. List what each one fixes, and which of its options change that.
 5. Find where the strings come from and what a missing one shows.
 6. Do not judge or fix anything. Leave out passwords, keys and people's names.
 

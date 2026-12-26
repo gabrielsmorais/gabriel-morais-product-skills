@@ -25,8 +25,8 @@ The example is a boarding pass of my own, from December 2026, built in a small n
 Claude did every step, and a separate run did the review.
 
 - **The reading** caught most of the pitfalls that were there, before any code.
-- **The project's notes** listed what the kit fixes by itself, so those values were pinned before the first
-  render.
+- **The project's notes** listed what the kit fixes by itself. The app was new and had chosen none of it, so the
+  design's values were pinned before the first render.
 - **The review** caught what the builder's own check had missed or let pass. It ended with two must-fix rows
   still open. Both come from a stand-in font, and what to do about that is the person's decision.
 
@@ -103,14 +103,16 @@ answer to any question that would change it before you start.
   content, build the rule and not the sample's number (pitfall 3).
 - **Write concrete values**: the color, the size, the font. Never "a soft grey" or "some padding".
 - **Name components as the project's library names them**, with the options the design shows.
+- **The product's own value wins over the drawing**: a token, or a shared component's size, corner or spacing. Keep it
+  and list the difference, unless the design changes it on purpose (pitfall 9a).
 
 ## Implementing or reviewing against the design?
 
 1. **Read [pitfalls.md](pitfalls.md) before you write or review any code.** It ends with the review bar
    and the habits that make a reading easy to prove wrong.
 2. **Then read the project's own notes**, if they exist: `docs/figma-project-notes.md`, or the path that
-   the project's `CLAUDE.md` or its README names. They list the theme rules, shared components and other traps that
-   silently defeat a value you read correctly.
+   the project's `CLAUDE.md` or its README names. They list what the theme and
+   the shared components do to a value you read correctly.
 3. **No notes yet?** Say so, and offer to write them with prompt 4 in [PROMPTS.md](PROMPTS.md). It fills
    in [templates/project-notes.md](templates/project-notes.md) from the code. Keep the result in the
    project, not in this skill's folder, where an update would overwrite it.
@@ -123,4 +125,4 @@ answer to any question that would change it before you start.
 - [references/shipped-precedent.md](references/shipped-precedent.md): before you design a new surface, find the pattern the team already ships.
 - [references/building-in-figma.md](references/building-in-figma.md): drawing boards with `use_figma`.
 - [references/sweeps.md](references/sweeps.md): going through whole files or a folder of old work.
-- [PROMPTS.md](PROMPTS.md): ready prompts to copy.
+- [PROMPTS.md](PROMPTS.md): the short way in two prompts, and five prompts for more control.

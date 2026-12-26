@@ -11,8 +11,9 @@ How to use this template (leave this part and the "Write:" lines out of your fil
   skill's `PROMPTS.md` writes a first version from the code.
 - Give each line its proof: a file and a line number, or "measured" with the page and the size of the window. A line
   inside an installed package counts, with the package's version, because its line numbers change with it.
-- Say how to beat a rule from a place in the code that already does. If there is none, write "no example found" and
-  a way you measured, marked "measured".
+- Say who chose each value. One that the product chose stays, and a screen that is drawn differently lists the
+  difference (pitfall 9a). For a default nobody chose, such as a kit's, say how to beat it, from a place in the code
+  that already does. If there is none, write "no example found" and a way you measured, marked "measured".
 - Which style wins is measured in a browser, not worked out from the code. Test one case on each page, because a
   crowded page can change the order of the styles. Prefer a selector that is stronger than the rule, not equal to it.
 - In a new app many sections will say "nothing found", often 5, 6 and 9. That is normal.
@@ -24,14 +25,15 @@ Proof: a file and line means read in the code. "Measured" means seen in a browse
 ## 1. Theme overrides that defeat a written value
 
 Write: the property, the rule that wins, where it lives, when it holds (always, only on touch, only in a dark
-theme), and how to beat it. A helper that joins or drops style names belongs here too. If you use a component
-kit, its rules for the whole page go here, and its rules for one component go in section 2.
+theme), and whether the product chose it. If nobody did, how to beat it. A helper that joins or drops style names
+belongs here too. If you use a component kit, its rules for the whole page go here, and its rules for one component
+go in section 2.
 
-- Example: every photo is rounded by 10 in `theme/pictures.css:18`, and that rule beats one set on the page. For square photos, use the `flat` option.
+- Example: every photo is rounded by 10 in `theme/pictures.css:18`, and that rule beats one set on the page. The product chose it, `theme/README.md:7`, so photos stay round.
 
 ## 2. Shared components and the values each one fixes
 
-Write: the component, each value it sets by itself, whether the caller can change it, and who else uses it.
+Write: the component, each value it sets by itself, which of its options change that, and who else uses it.
 Start with the most used, or in a new app with the ones the design needs. A kit's components count as shared.
 
 - Example: `ProgressBar` is always 6 tall and has round ends, `ui/ProgressBar.jsx:22`. No option changes it. Used by the lesson page and the course list.

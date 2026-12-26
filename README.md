@@ -6,7 +6,7 @@ There is one folder per blog post on [gabrielmorais.work](https://gabrielmorais.
 
 | Folder | Skills | What they are for |
 | --- | --- | --- |
-| [figma-to-claude](figma-to-claude) | [quickstart](figma-to-claude/quickstart), [get-figma-design](figma-to-claude/get-figma-design), [golden-screens](figma-to-claude/golden-screens) | Taking a Figma frame to code and reading it correctly before you build or review it. Start with `quickstart`: Claude leads you through the steps by asking, and you fill in no prompt. `get-figma-design` holds the rules, in three layers: a short skill, a list of pitfalls, and a template for your own project's notes. `golden-screens` (frozen pictures and a score) is an optional extra check, most useful for screens that must stay pixel-stable |
+| [figma-to-claude](figma-to-claude) | [quickstart](figma-to-claude/quickstart), [get-figma-design](figma-to-claude/get-figma-design), [golden-screens](figma-to-claude/golden-screens) | Taking a Figma frame to code and reading it correctly before you build or review it. Start with [the short way](figma-to-claude/get-figma-design/PROMPTS.md#the-short-way): two prompts to copy, and no skill to install. The skills are for more control. With `quickstart`, Claude leads you through the steps by asking. `get-figma-design` holds the rules, in three layers: a short skill, a list of pitfalls, and a template for your own project's notes. `golden-screens` (frozen pictures and a score) is an optional extra check, most useful for screens that must stay pixel-stable |
 
 ## Install a skill
 

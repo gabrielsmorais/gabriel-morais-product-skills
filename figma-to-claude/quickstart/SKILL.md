@@ -5,7 +5,7 @@ description: Lead a person from one Figma frame to a built and reviewed screen b
 
 # figma-quickstart
 
-Lead the person through the seven steps of my guide by asking. They answer questions and look at what comes back, and
+Lead the person through seven steps by asking. They answer questions and look at what comes back, and
 fill in no prompt. You ask what you need, do the step, show what came out, and go on. "I" is me, Gabriel Morais. "You"
 is Claude. "The person" is whoever you work for now.
 

@@ -183,7 +183,9 @@ nothing. For example: a gym app's design says "Book your spot". The project has 
 Spanish version has nothing. That is two questions. Is this new copy, and who writes the Spanish?
 
 **Catch it.** Match the exact copy to a real string where the product keeps it. Give a fallback with the
-mockup's exact copy where the project allows it, and list the missing strings so that someone adds them.
+mockup's exact copy where the project allows it, and list the missing strings so that someone adds them. A number that
+follows from others, such as a total or a discount, is computed from them and never typed, or it is wrong after the
+first price change.
 
 ## 9. The theme eats your value, so check the rendered result
 
@@ -193,7 +195,7 @@ mockup's exact copy where the project allows it, and list the missing strings so
 can hold a stronger rule than yours for any property, one that forces another value or removes yours. Check
 radius, spacing, type, color, shadow and icon size.
 
-**In a real product.** The code looks right in review and the page is wrong. For example: the design has
+**In a real product.** The code looks right in review and the page shows something else. For example: the design has
 square photos, and you write a radius of 0. The theme rounds every picture by 10, with a rule that wins. The
 photos on the page have round corners.
 
@@ -206,7 +208,8 @@ Browsers and components have defaults of their own too:
 
 **Catch it.** After building, check the **computed** style or a real browser render for the few values the
 mockup cares most about. The project's notes file is where its known offenders are listed, so read it first
-and add the new ones you find. Where the theme fought you, leave a comment that names the rule you beat.
+and add the new ones you find. If the rule is the product's own choice, it stays, and you list the difference
+(pitfall 9a). If nobody chose it, beat it, and leave a comment that names the rule.
 Computed style is not enough for a stand-in font (pitfall 14) or a thin line (pitfall 16). Look at the
 painted pixels there, every time.
 
@@ -217,21 +220,23 @@ painted pixels there, every time.
 **The trap.** Checking the theme is not enough. A shared component carries values of its own, and they beat
 both the theme and your intent. It is silent, because you never wrote the wrong value anywhere.
 
-**In a real product.** The token is right, the theme is right, and the page is still wrong. The number sits in
-a file you did not touch, so a review of your change shows neither the wrong value nor the right one. For
-example: a language course uses the project's progress bar. The design wants it 14 tall with square ends. The
-component is always 6 tall and always round, whatever you ask, and says so only inside its own file.
+**In a real product.** The token is right, the theme is right, and the page still differs from the design. The
+number sits in a file you did not touch, so a review of your change does not show it. For example: a language
+course uses the project's progress bar. The design wants it 14 tall with square ends. The component is always 6
+tall and always round, whatever you ask, and says so only inside its own file.
 
 **Catch it.** Before you reuse a component to match a mockup:
 
 - **Open it and read every style it sets by itself**, on the path your content takes: its wrapper, the type
   style it picks, the sizes, weights and colors it fixes, and what it forces on the icon or text you pass in.
   Compare each with the design you just read.
-- **Pin the design's values where you use it.** Do not lean on a default that you believe is right. A default
-  that another component defeats looks the same in code review as one that works.
-- **A difference you find is a decision, not a detail.** If the shared component is wrong for every screen, fix
-  it there and say who else changes. If only this screen is different, override it here and say why. "It
-  matches the one beside it" does not excuse shipping what the mockup contradicts. Raise it instead.
+- **The product's own value wins**: a token, or a shared component's size, corner, spacing or motion. Keep it and list
+  the difference. The one exception is a design that changes it on purpose, and a comment or the person says so. A
+  drawing that differs does not say so by itself.
+- **Never reach into a shared part to force the drawing**, neither with a style aimed at its insides nor by redrawing it
+  for everyone. If it looks wrong for every screen, say who else uses it, and ask.
+- **Pin only against a default that the product never chose**, such as a kit's in a new app. There, write the design's
+  value where you use the component.
 - **Reuse is still the default.** The point is not to build it by hand. Borrowing a component means taking on
   its opinions, so read them.
 
@@ -256,7 +261,8 @@ When you review a build against a mockup:
   find what sticks out, compare the box of each text with the edges of the screen. The page's scroll width says
   nothing when the screen clips what hangs out. A fixed size in the build is suspect when the design's padding,
   gaps and parts add up to the same number. If you could not check something, write "not checked", never "fine".
-- **A difference a designer would notice must be fixed.** An icon that is "close enough" is not. If you think a
+- **A difference a designer would notice must be fixed**, unless it is the product's own value (pitfall 9a). That row is
+  "ask", with the value and where it lives. An icon that is "close enough" is not a match. If you think a
   difference is on purpose, ask. A difference you can measure and nobody would notice is "negligible". Write
   its size, so the person can disagree.
 - **Write down where you drew the line.** On the boarding pass the reviewer used this for the painted edge of a
