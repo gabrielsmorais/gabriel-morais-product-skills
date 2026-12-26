@@ -30,7 +30,7 @@ Four files sit in this folder. `score.mjs` is the scoring command. `screen.examp
 
 Say this to the person before you rely on any part. Do not present an untested part as proven.
 
-One small trial ran on 24 December 2026. It used one screen of the author's own plant app: 360 by 996, light, with text, rings, a seven-day calendar and a placeholder picture. One run built it without the skills. One run used both, this one and `get-figma-design`. Each made a first build and one correction. **The page built without the skills ended closer to the picture.** One screen and one run each is too little for a general claim, in either direction.
+One small trial ran on 24 December 2026. It used one screen of an app of my own: 360 by 996, light, with text, rings, a seven-day calendar and a placeholder picture. One run built it without the skills. One run used both, this one and `get-figma-design`. Each made a first build and one correction. **The page built without the skills ended closer to the picture.** One screen and one run each is too little for a general claim, in either direction.
 
 A second use, on 25 December 2026: one boarding pass screen of the author's own, built in a small app with a component kit. The frame was frozen and the page scored once: 4.56 percent, 71,921 of 1,578,464 pixels, verdict `NO MARK` because no pass mark was set. The three largest causes were a stand-in font (the design's font has no free web licence), one size taken on purpose from another drawing of the screen, and the frame's rounded corners in the frozen picture. None of the three is a build mistake. Read the picture of the differences, not the number, and freeze a picture without the device's corners.
 
